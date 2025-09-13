@@ -1,0 +1,90 @@
+:root{
+    --ink:#111827;            /* text */
+    --muted:#5b616e;          /* secondary text */
+    --bg:#ffffff;             /* card bg */
+    --page:#f5f7fb;           /* page bg */
+    --border:#e5e7eb;         /* light border */
+    --accent:#d4af37;         /* gold accent */
+    --radius:8px;             /* ~2-8px rounded corners */
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; color:var(--ink); background:var(--page);
+    font: 15px/1.55 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+    padding:24px;
+  }
+  
+  /* === Page === */
+  .resume{
+    max-width: 980px; margin: 0 auto; background:var(--bg);
+    border:1.5px solid var(--border); border-radius: 12px; overflow:hidden;
+    box-shadow: 0 8px 28px rgba(16,24,40,.08);
+  }
+  
+  /* === Header === */
+  .header{
+    display:flex; align-items:center; justify-content:space-between; gap:24px;
+    padding:28px 32px; border-bottom:2px solid var(--border);
+    background: linear-gradient(180deg, #fff, #fff 70%, #fafafa);
+  }
+  .title h1{margin:0; font-size:36px; line-height:1.15; letter-spacing:.2px}
+  .title .role{margin-top:4px; font-weight:600; color:var(--muted)}
+  .title .tagline{margin-top:8px; color:var(--ink)}
+  
+  .mini-meta{ text-align:right; white-space:nowrap;}
+  .mini-meta .chip{ display:inline-block; padding:6px 10px; border:1px solid var(--border); border-radius:999px; font-size:12px; }
+  
+  /* === Body layout: sidebar + content grid === */
+  .body{
+    display:grid; grid-template-columns: 280px 1fr; gap:20px; padding:22px; align-items:start;
+  }
+  
+  /* Sidebar (Contact) */
+  .sidebar{
+    border:1.5px solid var(--border); border-radius: var(--radius); padding:16px 16px; background:#fafafa;
+  }
+  .sidebar h3{margin:0 0 8px; font-size:16px}
+  .list{list-style:none; padding:0; margin:0}
+  .list li{padding:8px 0; border-top:1px dashed var(--border)}
+  .list li:first-child{border-top:0}
+  .list b{display:block; font-size:12px; color:var(--muted); font-weight:600; letter-spacing:.3px; text-transform:uppercase}
+  .list a{color:var(--ink); text-decoration:none}
+  
+  /* Cards grid */
+  .cards{ display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:18px; }
+  .card{ border:1.5px solid var(--border); border-radius: var(--radius); background:var(--bg); overflow:hidden }
+  .card .card-h{
+    padding:12px 14px; font-weight:800; border-bottom:1.5px solid var(--border); position:relative; letter-spacing:.1px;
+  }
+  .card .card-h:after{ content:""; position:absolute; left:14px; bottom:-1.5px; width:56px; height:3px; background:var(--accent); border-radius:2px }
+  .card .card-c{ padding:14px }
+  
+  .pill{ display:inline-block; border:1px solid var(--border); padding:6px 10px; border-radius:999px; margin:6px 6px 0 0; font-size:12px }
+  
+  /* Simple timeline list */
+  .timeline{ margin:0; padding:0; list-style:none }
+  .timeline li{ padding:10px 0; border-top:1px dashed var(--border) }
+  .timeline li:first-child{border-top:0}
+  .where{ font-weight:700 }
+  .when{ color:var(--muted); font-size:12px }
+  
+  /* Footer (optional) */
+  .footer{ padding:12px 22px 22px; color:var(--muted); font-size:12px }
+  
+  /* === Responsive === */
+  @media (max-width: 900px){
+    .body{ grid-template-columns: 1fr; }
+    .mini-meta{ text-align:left }
+  }
+  
+  /* === Print (A4) === */
+  @page{ size:A4; margin:12mm }
+  @media print{
+    body{ background:#fff; padding:0 }
+    .resume{ box-shadow:none; border:0; }
+    .header{ border-bottom:1px solid #ddd }
+    .pill{ border-color:#ddd }
+  }
+  
